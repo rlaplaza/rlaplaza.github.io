@@ -1,8 +1,67 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.2">Jekyll</generator><link href="https://rlaplaza.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://rlaplaza.github.io/" rel="alternate" type="text/html" /><updated>2026-11-12T14:55:42+00:00</updated><id>https://rlaplaza.github.io/feed.xml</id><title type="html">rlaplaza and crew</title><subtitle>A lab working on machine learning and computational tools to unveil the secrets of matter</subtitle><entry><title type="html">Linux and MobaXterm for bachelor students</title><link href="https://rlaplaza.github.io/2026/11/03/Linux-and-MobaXterm.html" rel="alternate" type="text/html" title="Linux and MobaXterm for bachelor students" /><published>2026-11-03T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2026/11/03/Linux-and-MobaXterm</id><content type="html" xml:base="https://rlaplaza.github.io/2026/11/03/Linux-and-MobaXterm.html"><![CDATA[<h1 id="linux-and-mobaxterm-for-bachelor-students">Linux and MobaXterm for bachelor students</h1>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.2">Jekyll</generator><link href="https://rlaplaza.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://rlaplaza.github.io/" rel="alternate" type="text/html" /><updated>2026-12-10T13:34:32+00:00</updated><id>https://rlaplaza.github.io/feed.xml</id><title type="html">rlaplaza and crew</title><subtitle>A lab working on machine learning and computational tools to unveil the secrets of matter</subtitle><entry><title type="html">Accessing the RES SCAYLE Supercomputer</title><link href="https://rlaplaza.github.io/2026/12/10/Accessing-SCAYLE.html" rel="alternate" type="text/html" title="Accessing the RES SCAYLE Supercomputer" /><published>2026-12-10T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/12/10/Accessing-SCAYLE</id><content type="html" xml:base="https://rlaplaza.github.io/2026/12/10/Accessing-SCAYLE.html"><![CDATA[<h1 id="accessing-the-res-scayle-supercomputer">Accessing the RES SCAYLE Supercomputer</h1>
+
+<p>SCAYLE is the RES supercomputer. This guide takes you from activating your account to logging in. If you are new to terminals or SSH, start with <a href="/2026/11/03/Linux-and-MobaXterm.html">Linux and MobaXterm for bachelor students</a>. For another example of working on an HPC system, see <a href="/2025/08/01/Using-agustina.html">Using Agustina</a>.</p>
+
+<div class="tutorial-nav">
+  <p><strong>Where this fits</strong></p>
+  <ul>
+    <li>
+      <strong>Before this</strong>:
+      <a href="/2026/11/03/Linux-and-MobaXterm.html">Linux and MobaXterm for bachelor students</a>
+    </li>
+  
+    <li>
+      <strong>Companion</strong>:
+      <a href="/2025/08/01/Using-agustina.html">Using Agustina</a>
+    </li>
+  </ul>
+</div>
+
+<h2 id="1-activate-your-res-account">1. Activate your RES account</h2>
+
+<p>Look for an email titled <strong>“Acceso a nodo de la RES _ Access to RES node”</strong>. It contains instructions to create an account in <a href="https://vinz.scayle.es/">Vinz</a>, the RES login system. Your RES username will look like <code class="language-plaintext highlighter-rouge">resXXXXXXXX</code>.</p>
+
+<p>If you have not received the email, or cannot create your Vinz account, let the person who arranged your RES access know before continuing.</p>
+
+<h2 id="2-register-a-public-ssh-key">2. Register a public SSH key</h2>
+
+<p>After activating your Vinz account, follow the RES <a href="https://apps.scayle.es/manual/es/hpc/acceso-al-sistema/">system access instructions</a>, including the section <strong>“Transferencia de la clave pública generada a Caléndula”</strong>. The manual gives the current key-generation process and the exact email address, subject, and body to use. Copy that email format exactly; it is processed automatically.</p>
+
+<p>The public-key line you email must end with:</p>
+
+<p><code class="language-plaintext highlighter-rouge">== ecdsa-key-YYYYMMDD</code></p>
+
+<p>Replace <code class="language-plaintext highlighter-rouge">YYYYMMDD</code> with the date you send the email, in year-month-day order with no separators (for example, <code class="language-plaintext highlighter-rouge">20261210</code>). If your generated key has a different comment, edit the comment at the end of the public-key line to match; do not change the encoded key data.</p>
+
+<p>Send only the <strong>public</strong> key (the file ending in <code class="language-plaintext highlighter-rouge">.pub</code>), never your private key. Repeat the registration process for each public key you need to use from another machine or service.</p>
+
+<h2 id="3-log-in-to-scayle">3. Log in to SCAYLE</h2>
+
+<p>Once your key has been authorized, connect to the SCAYLE login node using SSH or PuTTY. Use your RES username (<code class="language-plaintext highlighter-rouge">resXXXXXXXX</code>) and Vinz password. The <a href="https://apps.scayle.es/manual/es/hpc/acceso-al-sistema/">RES system access manual</a> has the login hostname and client-specific setup.</p>
+
+<p>If you need help with SSH, see the <a href="/2026/11/03/Linux-and-MobaXterm.html#phone-another-computer-with-ssh">SSH section of the Linux and MobaXterm guide</a>. It uses Agustina as its example, so use the SCAYLE hostname and account details from the RES manual here.</p>
+
+<h2 id="4-use-scratch-carefully">4. Use SCRATCH carefully</h2>
+
+<p>There is plenty of space in the shared SCRATCH filesystem at <code class="language-plaintext highlighter-rouge">/scratch/iiq1</code>, which is intended for large working files. Treat it as temporary storage:</p>
+
+<ul>
+  <li>Files in SCRATCH are <strong>not backed up</strong>.</li>
+  <li>An automatic cleanup process may remove files that have not been accessed for more than <strong>45 days</strong>.</li>
+  <li>You are responsible for deleting files when they are no longer needed.</li>
+</ul>
+
+<p>Keep another copy of anything important in a backed-up location. Do not use SCRATCH as the only copy of data you need to keep.</p>
+
+<h2 id="next-steps">Next steps</h2>
+
+<p>The lab’s <a href="https://github.com/rlaplaza-lab/utility_scripts">utility_scripts repository</a> contains scripts for submitting calculations. This guide covers account setup and logging in; calculation submission and the VASP workflow will be covered separately.</p>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="hpc," /><category term="ssh," /><category term="scayle" /><summary type="html"><![CDATA[Accessing the RES SCAYLE Supercomputer]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Linux and MobaXterm for bachelor students</title><link href="https://rlaplaza.github.io/2026/11/03/Linux-and-MobaXterm.html" rel="alternate" type="text/html" title="Linux and MobaXterm for bachelor students" /><published>2026-11-03T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/11/03/Linux-and-MobaXterm</id><content type="html" xml:base="https://rlaplaza.github.io/2026/11/03/Linux-and-MobaXterm.html"><![CDATA[<h1 id="linux-and-mobaxterm-for-bachelor-students">Linux and MobaXterm for bachelor students</h1>
 
 <p>This page is the first stop if you have only ever used Windows. By the end you will be able to install MobaXterm or Ubuntu inside Windows, type basic Linux commands on your own computer, open a remote session on the lab cluster, Agustina, and move files between your laptop and the cluster.</p>
 
 <p>You do not need to memorize the commands. Type them once, read what comes back, and keep this page open.</p>
+
+<p>For the RES SCAYLE supercomputer, follow the separate <a href="/2026/12/10/Accessing-SCAYLE.html">SCAYLE access guide</a>; its account activation and public-key authorization steps are specific to RES.</p>
 
 <p>The page has four parts:</p>
 
@@ -500,7 +559,7 @@ scp username@agustina.bifi.unizar.es:result.out <span class="nb">.</span>
   <li><a href="/2026/10/05/Local-conda-and-vscode-setup.html">Local Conda and VS Code Setup</a> is for Python on your laptop, after the terminal feels ordinary.</li>
 </ol>
 
-<p>If a command prints an error, copy the error, say which page you were on, and ask. That is faster than trying random flags.</p>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="beginner," /><category term="ssh," /><category term="windows" /><summary type="html"><![CDATA[Linux and MobaXterm for bachelor students]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Molecular Visualization with v, vmol, and xyzrender</title><link href="https://rlaplaza.github.io/2026/10/08/Molecular-visualization-with-v-vmol-xyzrender.html" rel="alternate" type="text/html" title="Molecular Visualization with v, vmol, and xyzrender" /><published>2026-10-08T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2026/10/08/Molecular-visualization-with-v-vmol-xyzrender</id><content type="html" xml:base="https://rlaplaza.github.io/2026/10/08/Molecular-visualization-with-v-vmol-xyzrender.html"><![CDATA[<h1 id="molecular-visualization-with-v-vmol-and-xyzrender">Molecular Visualization with v, vmol, and xyzrender</h1>
+<p>If a command prints an error, copy the error, say which page you were on, and ask. That is faster than trying random flags.</p>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="beginner," /><category term="ssh," /><category term="windows" /><summary type="html"><![CDATA[Linux and MobaXterm for bachelor students]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Molecular Visualization with v, vmol, and xyzrender</title><link href="https://rlaplaza.github.io/2026/10/08/Molecular-visualization-with-v-vmol-xyzrender.html" rel="alternate" type="text/html" title="Molecular Visualization with v, vmol, and xyzrender" /><published>2026-10-08T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/10/08/Molecular-visualization-with-v-vmol-xyzrender</id><content type="html" xml:base="https://rlaplaza.github.io/2026/10/08/Molecular-visualization-with-v-vmol-xyzrender.html"><![CDATA[<h1 id="molecular-visualization-with-v-vmol-and-xyzrender">Molecular Visualization with v, vmol, and xyzrender</h1>
 
 <p>This guide covers a lightweight Linux/WSL workflow for looking at molecular structures and making clean 2D figures:</p>
 
@@ -1044,7 +1103,7 @@ xyzrender slab_adsorbate.xyz <span class="se">\</span>
   <li><a href="https://xyzrender.readthedocs.io/en/latest/quickstart_python.html">xyzrender Python / Jupyter quickstart</a></li>
   <li><a href="https://xyzrender.readthedocs.io/en/latest/examples/style_regions.html">xyzrender style regions</a></li>
   <li><a href="https://github.com/briling/v">v / vmol on GitHub</a></li>
-</ul>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="computational-chemistry," /><category term="python," /><category term="visualization," /><category term="linux," /><category term="wsl" /><summary type="html"><![CDATA[Molecular Visualization with v, vmol, and xyzrender]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Local Conda and VS Code Setup</title><link href="https://rlaplaza.github.io/2026/10/05/Local-conda-and-vscode-setup.html" rel="alternate" type="text/html" title="Local Conda and VS Code Setup" /><published>2026-10-05T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2026/10/05/Local-conda-and-vscode-setup</id><content type="html" xml:base="https://rlaplaza.github.io/2026/10/05/Local-conda-and-vscode-setup.html"><![CDATA[<h1 id="local-conda-and-vs-code-setup">Local Conda and VS Code Setup</h1>
+</ul>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="computational-chemistry," /><category term="python," /><category term="visualization," /><category term="linux," /><category term="wsl" /><summary type="html"><![CDATA[Molecular Visualization with v, vmol, and xyzrender]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Local Conda and VS Code Setup</title><link href="https://rlaplaza.github.io/2026/10/05/Local-conda-and-vscode-setup.html" rel="alternate" type="text/html" title="Local Conda and VS Code Setup" /><published>2026-10-05T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/10/05/Local-conda-and-vscode-setup</id><content type="html" xml:base="https://rlaplaza.github.io/2026/10/05/Local-conda-and-vscode-setup.html"><![CDATA[<h1 id="local-conda-and-vs-code-setup">Local Conda and VS Code Setup</h1>
 
 <p>This guide walks you through installing Miniconda and Visual Studio Code on your own computer, creating a dedicated Conda environment, installing packages inside it, and running Python from that environment in VS Code.</p>
 
@@ -1357,7 +1416,7 @@ python hello.py
 
 <p>Keep one habit from day one: activate the correct environment before installing packages or running project code. If the prompt does not show <code class="language-plaintext highlighter-rouge">(myenv)</code>, pause and activate first.</p>
 
-<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="python," /><category term="conda," /><category term="vscode" /><summary type="html"><![CDATA[Local Conda and VS Code Setup]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">SCF in Practice</title><link href="https://rlaplaza.github.io/2026/10/05/SCF-in-practice.html" rel="alternate" type="text/html" title="SCF in Practice" /><published>2026-10-05T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2026/10/05/SCF-in-practice</id><content type="html" xml:base="https://rlaplaza.github.io/2026/10/05/SCF-in-practice.html"><![CDATA[<h1 id="scf-in-practice">SCF in Practice</h1>
+<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="python," /><category term="conda," /><category term="vscode" /><summary type="html"><![CDATA[Local Conda and VS Code Setup]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">SCF in Practice</title><link href="https://rlaplaza.github.io/2026/10/05/SCF-in-practice.html" rel="alternate" type="text/html" title="SCF in Practice" /><published>2026-10-05T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/10/05/SCF-in-practice</id><content type="html" xml:base="https://rlaplaza.github.io/2026/10/05/SCF-in-practice.html"><![CDATA[<h1 id="scf-in-practice">SCF in Practice</h1>
 
 <p>This post is a short, package-agnostic primer on the self-consistent field (SCF) procedure used in routine Hartree–Fock (HF) and Kohn–Sham DFT calculations. The goal is basic intuition: what the loop does, what drives the cost (integrals vs diagonalization, disk vs RAM), how basis sets, XC grids, and implicit solvent enter, how jobs are started and converged, and what gradients and Hessians cost relative to the energy. For program-specific keywords and failure recipes, see the ORCA and Gaussian guides linked below.</p>
 
@@ -1630,7 +1689,7 @@ $$</p>
 <ul>
   <li><a href="/2026/01/01/ORCA-tips-and-troubleshooting.html#scf-convergence-issues">ORCA Basics and Troubleshooting — SCF Convergence Issues</a></li>
   <li><a href="/2026/01/01/Gaussian-tips-and-troubleshooting.html#scf-convergence-issues">Gaussian Basics and Troubleshooting — SCF Convergence Issues</a></li>
-</ul>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="computational-chemistry," /><category term="scf" /><summary type="html"><![CDATA[SCF in Practice]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Vi and Vim Basics</title><link href="https://rlaplaza.github.io/2026/01/22/Vi-and-vim-basics.html" rel="alternate" type="text/html" title="Vi and Vim Basics" /><published>2026-01-22T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2026/01/22/Vi-and-vim-basics</id><content type="html" xml:base="https://rlaplaza.github.io/2026/01/22/Vi-and-vim-basics.html"><![CDATA[<h1 id="vi-and-vim-basics">Vi and Vim Basics</h1>
+</ul>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="computational-chemistry," /><category term="scf" /><summary type="html"><![CDATA[SCF in Practice]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Vi and Vim Basics</title><link href="https://rlaplaza.github.io/2026/01/22/Vi-and-vim-basics.html" rel="alternate" type="text/html" title="Vi and Vim Basics" /><published>2026-01-22T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/01/22/Vi-and-vim-basics</id><content type="html" xml:base="https://rlaplaza.github.io/2026/01/22/Vi-and-vim-basics.html"><![CDATA[<h1 id="vi-and-vim-basics">Vi and Vim Basics</h1>
 
 <p>If you work on a Linux machine, a remote server, or an HPC system, you will eventually need to edit a configuration file, a shell script, or a short note in the terminal. <code class="language-plaintext highlighter-rouge">vi</code> and <code class="language-plaintext highlighter-rouge">vim</code> are classic tools for exactly that. They are usually installed on Unix-like systems, they work well over SSH, and they do not require a graphical interface.</p>
 
@@ -1833,7 +1892,7 @@ Ctrl<span class="p">-</span><span class="k">v</span>   Block<span class="p">-</s
 
 <p>Once you know the basics, <code class="language-plaintext highlighter-rouge">vim</code> becomes one of the most useful tools in a Linux workflow: it is fast, flexible, and available almost everywhere.</p>
 
-<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="linux," /><category term="bash," /><category term="vim," /><category term="vi" /><summary type="html"><![CDATA[Vi and Vim Basics]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Linux Sysadmin Basics</title><link href="https://rlaplaza.github.io/2026/01/22/linux-sysadmin-basics.html" rel="alternate" type="text/html" title="Linux Sysadmin Basics" /><published>2026-01-22T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2026/01/22/linux-sysadmin-basics</id><content type="html" xml:base="https://rlaplaza.github.io/2026/01/22/linux-sysadmin-basics.html"><![CDATA[<h1 id="linux-sysadmin-basics">Linux Sysadmin Basics</h1>
+<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="linux," /><category term="bash," /><category term="vim," /><category term="vi" /><summary type="html"><![CDATA[Vi and Vim Basics]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Linux Sysadmin Basics</title><link href="https://rlaplaza.github.io/2026/01/22/linux-sysadmin-basics.html" rel="alternate" type="text/html" title="Linux Sysadmin Basics" /><published>2026-01-22T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/01/22/linux-sysadmin-basics</id><content type="html" xml:base="https://rlaplaza.github.io/2026/01/22/linux-sysadmin-basics.html"><![CDATA[<h1 id="linux-sysadmin-basics">Linux Sysadmin Basics</h1>
 
 <div class="tutorial-nav">
   <p><strong>Where this fits</strong></p>
@@ -2099,7 +2158,7 @@ less notes/example.txt
   <li><a href="https://missing.csail.mit.edu/">The Missing Semester of Your CS Education</a> has excellent lessons on the shell, command-line tools, editors, and remote work.</li>
 </ul>
 
-<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="linux," /><category term="bash," /><category term="sysadmin" /><summary type="html"><![CDATA[Linux Sysadmin Basics]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Gaussian Basics and Troubleshooting</title><link href="https://rlaplaza.github.io/2026/01/01/Gaussian-tips-and-troubleshooting.html" rel="alternate" type="text/html" title="Gaussian Basics and Troubleshooting" /><published>2026-01-01T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2026/01/01/Gaussian-tips-and-troubleshooting</id><content type="html" xml:base="https://rlaplaza.github.io/2026/01/01/Gaussian-tips-and-troubleshooting.html"><![CDATA[<h1 id="gaussian-basics-and-troubleshooting">Gaussian Basics and Troubleshooting</h1>
+<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines," /><category term="linux," /><category term="bash," /><category term="sysadmin" /><summary type="html"><![CDATA[Linux Sysadmin Basics]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Gaussian Basics and Troubleshooting</title><link href="https://rlaplaza.github.io/2026/01/01/Gaussian-tips-and-troubleshooting.html" rel="alternate" type="text/html" title="Gaussian Basics and Troubleshooting" /><published>2026-01-01T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/01/01/Gaussian-tips-and-troubleshooting</id><content type="html" xml:base="https://rlaplaza.github.io/2026/01/01/Gaussian-tips-and-troubleshooting.html"><![CDATA[<h1 id="gaussian-basics-and-troubleshooting">Gaussian Basics and Troubleshooting</h1>
 
 <p>This guide starts with a short tutorial on how to write and run a basic Gaussian job—input layout, parallelism and memory, and geometry optimization for minima and transition states. The second half is a troubleshooting catalog for common errors. The companion <a href="/2026/01/01/ORCA-tips-and-troubleshooting.html">ORCA Basics and Troubleshooting</a> guide covers the same topics for ORCA. For background on how the SCF works in practice (scaling, integrals, guesses, convergence accelerators, and analytical gradients), see <a href="/2026/10/05/SCF-in-practice.html">SCF in Practice</a>. The error catalog builds on community resources, particularly <a href="https://wongzit.github.io/gaussian-common-errors-and-solutions/">Zhe Wang’s comprehensive error guide</a>.</p>
 
@@ -2665,7 +2724,7 @@ Some functionals don’t support third-order derivatives needed for hyperpolariz
   <li><strong>Gaussian support</strong>: For licensed users, contact Gaussian Inc. support</li>
 </ol>
 
-<p>Remember: Computational chemistry calculations can be finicky. When in doubt, start simpler (smaller basis set, fewer atoms) and work your way up!</p>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="computational-chemistry," /><category term="gaussian," /><category term="troubleshooting" /><summary type="html"><![CDATA[Gaussian Basics and Troubleshooting]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ORCA Basics and Troubleshooting</title><link href="https://rlaplaza.github.io/2026/01/01/ORCA-tips-and-troubleshooting.html" rel="alternate" type="text/html" title="ORCA Basics and Troubleshooting" /><published>2026-01-01T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2026/01/01/ORCA-tips-and-troubleshooting</id><content type="html" xml:base="https://rlaplaza.github.io/2026/01/01/ORCA-tips-and-troubleshooting.html"><![CDATA[<h1 id="orca-basics-and-troubleshooting">ORCA Basics and Troubleshooting</h1>
+<p>Remember: Computational chemistry calculations can be finicky. When in doubt, start simpler (smaller basis set, fewer atoms) and work your way up!</p>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="computational-chemistry," /><category term="gaussian," /><category term="troubleshooting" /><summary type="html"><![CDATA[Gaussian Basics and Troubleshooting]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ORCA Basics and Troubleshooting</title><link href="https://rlaplaza.github.io/2026/01/01/ORCA-tips-and-troubleshooting.html" rel="alternate" type="text/html" title="ORCA Basics and Troubleshooting" /><published>2026-01-01T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2026/01/01/ORCA-tips-and-troubleshooting</id><content type="html" xml:base="https://rlaplaza.github.io/2026/01/01/ORCA-tips-and-troubleshooting.html"><![CDATA[<h1 id="orca-basics-and-troubleshooting">ORCA Basics and Troubleshooting</h1>
 
 <p>This guide starts with a short tutorial on how to write and run a basic ORCA job—input layout, parallelism and memory, and geometry optimization for minima and transition states. The second half is a troubleshooting catalog for common failures. The companion <a href="/2026/01/01/Gaussian-tips-and-troubleshooting.html">Gaussian Basics and Troubleshooting</a> guide covers the same topics for Gaussian. For background on how the SCF works in practice (scaling, integrals, guesses, convergence accelerators, and analytical gradients), see <a href="/2026/10/05/SCF-in-practice.html">SCF in Practice</a>. Advice below is rooted in the official ORCA FAQ and manuals rather than forum folklore.</p>
 
@@ -3119,11 +3178,13 @@ The FAQ explains that ORCA is invoked from the command line on all platforms and
   <li>ORCA installation and startup: https://www.faccts.de/docs/orca/6.0/manual/contents/faq.html</li>
 </ul>
 
-<p>These are the official ORCA documentation pages used as the verified basis for the advice above.</p>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="computational-chemistry," /><category term="orca," /><category term="troubleshooting" /><summary type="html"><![CDATA[ORCA Basics and Troubleshooting]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Using Agustina</title><link href="https://rlaplaza.github.io/2025/08/01/Using-agustina.html" rel="alternate" type="text/html" title="Using Agustina" /><published>2025-08-01T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2025/08/01/Using-agustina</id><content type="html" xml:base="https://rlaplaza.github.io/2025/08/01/Using-agustina.html"><![CDATA[<h1 id="using-agustina">Using Agustina</h1>
+<p>These are the official ORCA documentation pages used as the verified basis for the advice above.</p>]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="computational-chemistry," /><category term="orca," /><category term="troubleshooting" /><summary type="html"><![CDATA[ORCA Basics and Troubleshooting]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Using Agustina</title><link href="https://rlaplaza.github.io/2025/08/01/Using-agustina.html" rel="alternate" type="text/html" title="Using Agustina" /><published>2025-08-01T00:00:00+00:00</published><updated>2026-12-10T13:32:01+00:00</updated><id>https://rlaplaza.github.io/2025/08/01/Using-agustina</id><content type="html" xml:base="https://rlaplaza.github.io/2025/08/01/Using-agustina.html"><![CDATA[<h1 id="using-agustina">Using Agustina</h1>
 
 <p>Agustina is a High Performance Computing (HPC) center. There are many such centers in the world (a list of the most powerful supercomputers is available in the <a href="https://top500.org/">Top500</a>, in case you are curious).</p>
 
 <p>The main documentation of Agustina is <a href="https://doc--publica-bifi-es.translate.goog/agustina/manual_agustina.html?_x_tr_sl=es&amp;_x_tr_tl=en&amp;_x_tr_hl=en&amp;_x_tr_pto=wapp">here</a>, which includes account creation and basic usage. Remember that any changes you make to your <code class="language-plaintext highlighter-rouge">.bashrc</code> will be applied once you open a new terminal or run <code class="language-plaintext highlighter-rouge">source .bashrc</code>.</p>
+
+<p>For the separate RES SCAYLE system, see <a href="/2026/12/10/Accessing-SCAYLE.html">Accessing the RES SCAYLE Supercomputer</a>; its access and key-registration procedure is different.</p>
 
 <p>New to the terminal? Start with <a href="/2026/11/03/Linux-and-MobaXterm.html">Linux and MobaXterm for bachelor students</a>. It installs a terminal on Windows, practices the first commands on your laptop, walks through the same bridge login with MobaXterm or <a href="/2026/11/03/Linux-and-MobaXterm.html#the-same-call-with-putty">PuTTY</a>, and covers <a href="/2026/11/03/Linux-and-MobaXterm.html#moving-files-with-filezilla">moving files with FileZilla or <code class="language-plaintext highlighter-rouge">scp</code></a>.</p>
 
@@ -3269,76 +3330,4 @@ export TERMINFO=/usr/share/terminfo # This makes sure that clear command works
 
 <p>To edit files on the cluster, use <a href="/2026/01/22/Vi-and-vim-basics.html">Vi and Vim Basics</a>. The GitHub key step above is spelled out from scratch in <a href="/2025/07/30/Git-tips.html">Git tips</a>.</p>
 
-<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines" /><summary type="html"><![CDATA[Using Agustina]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Coding tips and tricks</title><link href="https://rlaplaza.github.io/2025/07/30/Coding-tips.html" rel="alternate" type="text/html" title="Coding tips and tricks" /><published>2025-07-30T00:00:00+00:00</published><updated>2026-11-12T14:54:44+00:00</updated><id>https://rlaplaza.github.io/2025/07/30/Coding-tips</id><content type="html" xml:base="https://rlaplaza.github.io/2025/07/30/Coding-tips.html"><![CDATA[<h1 id="coding-practices-guidelines">Coding Practices Guidelines</h1>
-
-<h2 id="foundation--learning-resources">Foundation &amp; Learning Resources</h2>
-<ul>
-  <li><strong>Software Carpentry Fundamentals</strong>: Master basic coding practices through <a href="https://software-carpentry.org/lessons/">Software Carpentry</a> and <a href="https://coderefinery.org/">Coderefinery</a> workshops, covering Unix shell commands, Git version control, and essential Python programming skills. Any time spent learning is well spent! If you have never opened a terminal, read <a href="/2026/11/03/Linux-and-MobaXterm.html">Linux and MobaXterm for bachelor students</a> first, then the lab <a href="/2025/07/30/Git-tips.html">Git tips</a> before the external version-control lessons.</li>
-  <li><strong>Beginner-friendly roadmap</strong>: If you are starting from zero, the most useful CodeRefinery lessons are usually: <a href="https://coderefinery.github.io/git-intro/">Introduction to version control</a> for Git and GitHub basics, <a href="https://coderefinery.github.io/git-collaborative/">Collaborative distributed version control</a> for branching and pull requests, <a href="https://coderefinery.github.io/reproducible-research/">Reproducible research</a> for environments and documentation, <a href="https://coderefinery.github.io/testing/">Automated testing</a> for safer code changes, and <a href="https://coderefinery.github.io/modular-type-along/">Modular code development type-along</a> for keeping projects maintainable as they grow.</li>
-  <li><strong>Scientific Computing Scripting</strong>: Develop proficiency in scripting for scientific computing using resources from the <a href="https://education.molssi.org/python_scripting_cms/aio/index.html">NSF MolSSI group’s comprehensive Python tutorials</a></li>
-  <li><strong>Deep Learning Education</strong>: Work through the <a href="https://d2l.ai">d2l.ai resources</a> for deep learning fundamentals, including their preliminaries section and appendix of the tools you will actually need</li>
-  <li><strong>Command Line Editors</strong>: Use <code class="language-plaintext highlighter-rouge">vi</code> to edit files on a remote machine. <a href="/2026/01/22/Vi-and-vim-basics.html">Vi and Vim Basics</a> is the lab guide, and <a href="https://missing.csail.mit.edu">MIT’s IAP “Missing Semester” class</a> is the longer treatment of the shell and editors.</li>
-  <li><strong>Every Day Life</strong>: I recommend using a good IDE, such as VSCode, which also has <a href="https://code.visualstudio.com/docs/python/python-tutorial">python tutorials</a> and integration with LLMs. Whatever tools you choose to use every day, you should get to know <em>in depth!</em> If you still need to install Miniconda and wire VS Code to a Conda environment on your laptop, start with the <a href="/2026/10/05/Local-conda-and-vscode-setup.html">Local Conda and VS Code Setup</a> guide.</li>
-  <li><strong>Concrete rookie path</strong>: A realistic sequence is to start with a shell crash course, then Git/GitHub, then a small reproducible project, then testing and modularization. In CodeRefinery terms, that means moving from the basic Git lessons to the reproducible research and testing materials before attempting larger research pipelines or HPC workflows.</li>
-</ul>
-
-<div class="tutorial-nav">
-  <p><strong>Where this fits</strong></p>
-  <ul>
-    <li>
-      <strong>Before this</strong>:
-      <a href="/2025/07/30/Git-tips.html">Git tips and tricks</a>
-    </li>
-  
-    <li>
-      <strong>Next</strong>:
-      <a href="/2026/10/05/Local-conda-and-vscode-setup.html">Local Conda and VS Code Setup</a>
-    </li>
-  </ul>
-</div>
-
-<h2 id="python-development-standards">Python Development Standards</h2>
-<ul>
-  <li><strong>Code Style &amp; Quality</strong>: We do most of our coding in python. Adhere to <a href="https://realpython.com/python-pep8/">PEP 8 guidelines</a> for Python code formatting and use automated tools like Pylint, Google’s yapf, black, or Sublime Text’s AutoPEP8 to maintain consistent style standards</li>
-  <li><strong>Type Safety</strong>: Ideally, implement <a href="https://docs.python.org/3/library/typing.html">optional type hints</a> to improve code readability and help others understand function signatures and variable types more easily</li>
-  <li><strong>Style Guide Compliance</strong>: Follow <a href="http://google.github.io/styleguide/pyguide.html">Google’s comprehensive Python style guide</a> for professional-quality code structure and documentation practices</li>
-</ul>
-
-<h2 id="project-structure--organization">Project Structure &amp; Organization</h2>
-<ul>
-  <li><strong>Beyond Notebooks</strong>: While Jupyter notebooks are excellent for experimental analysis and tutorials, prioritize well-organized, documented codebases for rigorous testing and reproducible research using frameworks like <a href="https://github.com/drivendata/cookiecutter-data-science">cookiecutter-data-science templates</a> or <a href="https://github.com/rociomer/dl-chem-101">dl-chem-101</a></li>
-  <li><strong>Repository Management</strong>: Keep private repositories as a running backup (this will save your ass at some point, I swear!)</li>
-  <li><strong>Code Publication</strong>: Before open-sourcing code, thoroughly audit repositories to remove proprietary information, passwords, or private data; consider creating clean repositories for finalized code publication in the <a href="https://github.com/rlaplaza-lab">group’s GitHub organization</a></li>
-</ul>
-
-<h2 id="reproducibility--environment-management">Reproducibility &amp; Environment Management</h2>
-<ul>
-  <li><strong>Why?</strong>: See <a href="https://edcarp.github.io/introduction-to-conda-for-data-scientists/aio/index.html">reasons to use conda</a></li>
-  <li><strong>Local first setup</strong>: For a gentle, step-by-step laptop install of Miniconda, VS Code, and a project environment, follow <a href="/2026/10/05/Local-conda-and-vscode-setup.html">Local Conda and VS Code Setup</a></li>
-  <li><strong>Dependency Management</strong>: Always use dependency managers like <a href="https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html">Conda</a> or <a href="https://docs.astral.sh/uv/">uv</a> for Python package management, or <a href="https://docs.docker.com/get-started/overview/">Docker containers</a> for complex multi-language dependencies to ensure reproducible environments</li>
-  <li><strong>Environment Documentation</strong>: Maintain clear documentation of all software dependencies, versions, and system requirements necessary to reproduce your computational environment, at least once the project is done and other people are supposed to use it (including me!)</li>
-  <li><strong>HPC</strong>: In HPC machines, package management can be a bit more convoluted, so do not hesitate to ask me and/or the sysadmin if you struggle. On Agustina specifically, see <a href="/2025/08/01/Using-agustina.html">Using Agustina</a></li>
-</ul>
-
-<h2 id="collaboration--continuous-learning">Collaboration &amp; Continuous Learning</h2>
-<ul>
-  <li><strong>Knowledge Sharing</strong>: Actively contribute to and consult the <a href="https://github.com/rlaplaza-lab/code_tips">group’s code-tips repository</a> and <a href="https://github.com/rlaplaza-lab/utility_scripts">utility-scripts</a>, which serve as a living collection of useful resources, helpful packages, and development tools</li>
-  <li><strong>Ask for Help</strong>: Don’t hesitate to seek guidance from group members on development workflows, GitHub usage, or any coding challenges—everyone learns these skills over time</li>
-  <li><strong>Workflow Optimization</strong>: Trust your instincts when thinking “there must be a better way to do this” — there usually is, and the group can help you find it</li>
-</ul>
-
-<h2 id="modern-development-tools">Modern Development Tools</h2>
-<ul>
-  <li><strong>AI-Assisted Coding</strong>: Embrace large language model assistants like GitHub Copilot for code generation, while maintaining responsibility for understanding, testing, and validating all generated code</li>
-  <li><strong>Code Accountability</strong>: Ensure you can explain and verify any AI-generated code through appropriate testing and remain fully accountable for the final software product</li>
-</ul>
-
-<h2 id="resources">Resources</h2>
-
-<ul>
-  <li><a href="https://github.com/mfherbst/bash-course">Advanced bash course</a> by the fantastic <a href="https://michael-herbst.com/">Michael Herbst</a></li>
-  <li><a href="https://github.com/cod3licious/python_tutorial">An intermediate-level python tutorial for machine learning</a> by the fantastic <a href="https://franziskahorn.de/">Franziska Horn</a></li>
-  <li><a href="https://github.com/cod3licious/ml_exercises">A higher-level set of exercises in machine learning</a> and a full book on the topic</li>
-</ul>
-
-<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines" /><summary type="html"><![CDATA[Coding Practices Guidelines]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<hr />]]></content><author><name>rlaplaza</name></author><category term="tutorial," /><category term="guidelines" /><summary type="html"><![CDATA[Using Agustina]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://rlaplaza.github.io/images/post-tutorial.jpg" /><media:content medium="image" url="https://rlaplaza.github.io/images/post-tutorial.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
