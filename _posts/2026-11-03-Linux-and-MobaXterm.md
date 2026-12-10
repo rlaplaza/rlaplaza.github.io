@@ -11,6 +11,8 @@ This page is the first stop if you have only ever used Windows. By the end you w
 
 You do not need to memorize the commands. Type them once, read what comes back, and keep this page open.
 
+For the RES SCAYLE supercomputer, follow the separate [SCAYLE access guide](/2026/12/10/Accessing-SCAYLE.html); its account activation and public-key authorization steps are specific to RES.
+
 The page has four parts:
 
 1. **Set up a terminal on Windows**: MobaXterm (recommended) or Ubuntu with WSL.

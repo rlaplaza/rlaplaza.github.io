@@ -11,6 +11,8 @@ Agustina is a High Performance Computing (HPC) center. There are many such cente
 
 The main documentation of Agustina is [here](https://doc--publica-bifi-es.translate.goog/agustina/manual_agustina.html?_x_tr_sl=es&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp), which includes account creation and basic usage. Remember that any changes you make to your `.bashrc` will be applied once you open a new terminal or run `source .bashrc`.
 
+For the separate RES SCAYLE system, see [Accessing the RES SCAYLE Supercomputer](/2026/12/10/Accessing-SCAYLE.html); its access and key-registration procedure is different.
+
 New to the terminal? Start with [Linux and MobaXterm for bachelor students](/2026/11/03/Linux-and-MobaXterm.html). It installs a terminal on Windows, practices the first commands on your laptop, walks through the same bridge login with MobaXterm or [PuTTY](/2026/11/03/Linux-and-MobaXterm.html#the-same-call-with-putty), and covers [moving files with FileZilla or `scp`](/2026/11/03/Linux-and-MobaXterm.html#moving-files-with-filezilla).
 
 {%
